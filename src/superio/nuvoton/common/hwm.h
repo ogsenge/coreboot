@@ -19,6 +19,8 @@ static inline void nuvoton_hwm_select_bank(const u16 base, const u8 bank)
 
 /* Fan control temperature source. */
 #define NUVOTON_FAN_SOURCE			0x00
+/* On-chip temperature inputs; value matches enum nuvoton_temp_source. */
+#define NUVOTON_FAN_SOURCE_SYSTIN		0x01
 /* PECI agent raw; PECI_CAL is the CPUTIN-calibrated version. */
 #define NUVOTON_FAN_SOURCE_PECI0		0x10
 #define NUVOTON_FAN_SOURCE_PECI1		0x11
