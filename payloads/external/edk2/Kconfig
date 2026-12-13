@@ -325,7 +325,30 @@ config EDK2_GOP_FILE
 	help
 	  The GOP driver file to add to CBFS.
 
+config EDK2_CR50_TCG2
+	bool "Use Cr50 over I2C for EDK II measured boot"
+	depends on EDK2_UEFIPAYLOAD && SOC_AMD_COMMON && I2C_TPM && TPM_GOOGLE_CR50
+	depends on TPM_MEASURED_BOOT && TPM_LOG_TPM2 && TPM_HASH_SHA256
+	help
+	  Pass the coreboot SHA-256 event log to a Cr50-aware UefiPayloadPkg.
+	  This requires an initialized DesignWare bus and an AMD GPIO interrupt.
+	  Check both register addresses against the board configuration before
+	  enabling this option. Incorrect MMIO addresses can prevent boot.
+
+if EDK2_CR50_TCG2
+
+config EDK2_CR50_I2C_BASE
+	hex "Cr50 DesignWare I2C controller MMIO base"
+	default 0
+
+config EDK2_CR50_IRQ_REG
+	hex "Cr50 AMD GPIO interrupt status register address"
+	default 0
+
+endif
+
 config EDK2_DISABLE_TPM
+	depends on !EDK2_CR50_TCG2
 	bool "Disable TPM support in edk2"
 	default y if EDK2_REPO_MRCHROMEBOX && TPM_GOOGLE_CR50 && SOC_AMD_COMMON
 	help

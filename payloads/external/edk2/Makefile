@@ -203,7 +203,12 @@ ifeq ($(CONFIG_EDK2_PRIORITIZE_INTERNAL),y)
 BUILD_STR += -D PRIORITIZE_INTERNAL=TRUE
 endif
 # TPM_ENABLE			= TRUE
-ifeq ($(CONFIG_EDK2_DISABLE_TPM),y)
+ifeq ($(CONFIG_EDK2_CR50_TCG2),y)
+BUILD_STR += -D TPM_ENABLE=TRUE -D CR50_TCG2=TRUE
+BUILD_STR += -D CR50_I2C_BASE=$(CONFIG_EDK2_CR50_I2C_BASE)
+BUILD_STR += -D CR50_IRQ_REG=$(CONFIG_EDK2_CR50_IRQ_REG)
+BUILD_STR += -D CR50_I2C_ADDRESS=$(CONFIG_DRIVER_TPM_I2C_ADDR)
+else ifeq ($(CONFIG_EDK2_DISABLE_TPM),y)
 BUILD_STR += -D TPM_ENABLE=FALSE
 endif
 # TIMER_SUPPORT			= HPET
@@ -377,6 +382,11 @@ print:
 		-e 's/t /Toolchain:      /'
 
 prep: $(EDK2_PATH) $(EDK2_PLATFORMS_PATH) clean checktools logo ipxe_rom
+ifeq ($(CONFIG_EDK2_CR50_TCG2),y)
+	grep -Eq '^[[:space:]]*DEFINE[[:space:]]+CR50_TCG2[[:space:]]*=' \
+		$(EDK2_PATH)/UefiPayloadPkg/UefiPayloadPkg.dsc || \
+		{ echo "Selected UefiPayloadPkg lacks Cr50 TCG2 support"; exit 1; }
+endif
 	cd $(WORKSPACE); \
 		source $(EDK2_PATH)/edksetup.sh; \
 		unset CC; $(MAKE) -C $(EDK2_PATH)/BaseTools 2>&1; \

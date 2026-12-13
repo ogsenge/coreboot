@@ -9,6 +9,7 @@ This section describes documentation about the security architecture of coreboot
 
 Verified Boot <vboot/index.md>
 Measured Boot <vboot/measured_boot.md>
+Cr50 and EDK II <cr50-tcg2.md>
 Memory clearing <memory_clearing.md>
 ```
 
