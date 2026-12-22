@@ -14,7 +14,7 @@
  * Quiet SmartFan IV curve for the CPU fan, keyed off SYSTIN (temp1).
  * CPUTIN is not wired on this board and floats, so SYSTIN is used as the
  * source. Values match the curve verified under Linux via the nct6775
- * driver (pwm2_auto_point*): 32/40/48/56 C -> 70/100/140/195 PWM,
+ * driver (pwm2_auto_point*): 32/40/48/56 C -> 70/140/140/195 PWM,
  * full speed from 63 C.
  */
 static const struct nuvoton_fan_curve fans[] = {
@@ -23,7 +23,7 @@ static const struct nuvoton_fan_curve fans[] = {
 		.bank			= BANK_CPUFAN,
 		.source			= NUVOTON_FAN_SOURCE_SYSTIN,
 		.temp			= { 32, 40, 48, 56 },
-		.duty			= { 70, 100, 140, 195 },
+		.duty			= { 70, 140, 140, 195 },
 		.temp_tolerance		= 2,
 		.step_up_time		= 10,
 		.step_down_time		= 30,
