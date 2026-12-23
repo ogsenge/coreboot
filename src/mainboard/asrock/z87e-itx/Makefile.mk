@@ -2,4 +2,5 @@
 
 bootblock-y += bootblock.c
 romstage-y += gpio.c
+ramstage-y += mainboard.c
 ramstage-$(CONFIG_MAINBOARD_USE_LIBGFXINIT) += gma-mainboard.ads
